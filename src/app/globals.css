@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* HDB / Singapore Government colour palette */
+  --color-hdb-red: #db0000;
+  --color-hdb-red-dark: #a80000;
+  --color-hdb-red-light: #ff3333;
+  --color-hdb-teal: #0a676d;
+  --color-hdb-teal-dark: #085459;
+  --color-hdb-yellow: #fcd116;
+  --color-hdb-gray: #535353;
+  --color-hdb-light-gray: #f4f4f4;
+  --color-hdb-border: #dddddd;
+  /* Body text matches hdb.gov.sg computed color: rgb(33,37,41) */
+  --color-hdb-text: #212529;
+  --color-hdb-text-muted: #6c757d;
+
+  /* Typography — Hanken Grotesk, same as hdb.gov.sg */
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: #212529;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* <mark> highlighter — soft yellow pen effect */
+mark {
+  background: #fff176;
+  color: inherit;
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f4f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaaaaa;
+}
+
+/* Typing dots animation */
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Fade-in animation for messages */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.message-enter {
+  animation: fadeInUp 0.2s ease-out forwards;
+}
+
+/* Masthead hover for "How to identify" */
+@keyframes expandDown {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 200px; }
+}
+.masthead-panel {
+  animation: expandDown 0.2s ease-out forwards;
 }
